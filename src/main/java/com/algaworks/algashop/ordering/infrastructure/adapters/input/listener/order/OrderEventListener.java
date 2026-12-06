@@ -1,10 +1,6 @@
 package com.algaworks.algashop.ordering.infrastructure.adapters.input.listener.order;
 
-import com.algaworks.algashop.ordering.core.application.order.event.OrderCanceledIntegrationEvent;
-import com.algaworks.algashop.ordering.core.application.order.event.OrderPaidIntegrationEvent;
-import com.algaworks.algashop.ordering.core.application.order.event.OrderPaidIntegrationEventAssembler;
-import com.algaworks.algashop.ordering.core.application.order.event.OrderPlacedIntegrationEvent;
-import com.algaworks.algashop.ordering.core.application.order.event.OrderPlacedIntegrationEventAssembler;
+import com.algaworks.algashop.ordering.core.application.order.event.*;
 import com.algaworks.algashop.ordering.core.application.utility.Mapper;
 import com.algaworks.algashop.ordering.core.domain.model.order.Order;
 import com.algaworks.algashop.ordering.core.domain.model.order.OrderCanceledEvent;
@@ -46,7 +42,8 @@ public class OrderEventListener {
 
     @EventListener
     public void listen(OrderReadyEvent event) {
-        log.info("OrderReadyEvent listener");
+        OrderReadyIntegrationEvent integrationEvent = mapper.convert(event, OrderReadyIntegrationEvent.class);
+        forPublishingOrderIntegrationEvents.send(integrationEvent);
     }
 
     @EventListener
