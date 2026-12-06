@@ -7,12 +7,7 @@ import com.algaworks.algashop.ordering.core.domain.model.product.Product;
 import com.algaworks.algashop.ordering.core.domain.model.product.ProductCatalogService;
 import com.algaworks.algashop.ordering.core.domain.model.product.ProductId;
 import com.algaworks.algashop.ordering.core.domain.model.product.ProductNotFoundException;
-import com.algaworks.algashop.ordering.core.domain.model.shoppingcart.ShoppingCart;
-import com.algaworks.algashop.ordering.core.domain.model.shoppingcart.ShoppingCartId;
-import com.algaworks.algashop.ordering.core.domain.model.shoppingcart.ShoppingCartItemId;
-import com.algaworks.algashop.ordering.core.domain.model.shoppingcart.ShoppingCartNotFoundException;
-import com.algaworks.algashop.ordering.core.domain.model.shoppingcart.ShoppingCarts;
-import com.algaworks.algashop.ordering.core.domain.model.shoppingcart.ShoppingService;
+import com.algaworks.algashop.ordering.core.domain.model.shoppingcart.*;
 import com.algaworks.algashop.ordering.core.ports.input.shoppingcart.ForManagingShoppingCarts;
 import com.algaworks.algashop.ordering.core.ports.input.shoppingcart.ShoppingCartItemInput;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +26,7 @@ public class ShoppingCartManagementApplicationService implements ForManagingShop
     private final ShoppingCarts shoppingCarts;
     private final ProductCatalogService productCatalogService;
     private final ShoppingService shoppingService;
+    private final ShoppingCartProductAdjustmentService shoppingCartProductAdjustmentService;
 
     @Transactional
     @Override
@@ -88,34 +84,11 @@ public class ShoppingCartManagementApplicationService implements ForManagingShop
 
     @Override
     public void changeProductAvailability(UUID productId, boolean available) {
-        List<ShoppingCart> affectedShoppingCarts = shoppingCarts.findAllContainingItem(new ProductId(productId));
-        
-        if (affectedShoppingCarts.isEmpty()) {
-            return;
-        }
-
-        affectedShoppingCarts.forEach(shoppingCart -> {
-            shoppingCart.changeItemAvailability(new ProductId(productId), available);
-            shoppingCarts.add(shoppingCart);
-        });
+        shoppingCartProductAdjustmentService.changeAvailability(new ProductId(productId), available);
     }
 
     @Override
-    public void refreshProductPrice(UUID productId, BigDecimal newSalePrice) {
-        ProductId domainProductId = new ProductId(productId);
-        List<ShoppingCart> affectedShoppingCarts = shoppingCarts.findAllContainingItem(domainProductId);
-        
-        if (affectedShoppingCarts.isEmpty()) {
-            return;
-        }
-
-        /*Product product = productCatalogService.ofId(domainProductId)
-                .orElseThrow(() -> new ProductNotFoundException(domainProductId));*/
-
-        affectedShoppingCarts.forEach(shoppingCart -> {
-            //shoppingCart.refreshItem(product);
-            shoppingCart.changeItemPrice(domainProductId, new Money(newSalePrice));
-            shoppingCarts.add(shoppingCart);
-        });
+    public void refreshProductPrice(UUID productId, BigDecimal price) {
+        shoppingCartProductAdjustmentService.adjustPrice(new ProductId(productId), new Money(price));
     }
 }
