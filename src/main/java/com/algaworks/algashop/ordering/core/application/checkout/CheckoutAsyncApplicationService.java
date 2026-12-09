@@ -37,6 +37,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+@Deprecated
 public class CheckoutAsyncApplicationService implements ForBuyingWithShoppingCartAsync {
 
     private final ShoppingCarts shoppingCarts;

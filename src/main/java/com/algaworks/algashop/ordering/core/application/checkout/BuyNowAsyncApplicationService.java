@@ -40,6 +40,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+@Deprecated
 public class BuyNowAsyncApplicationService implements ForBuyingProductAsync {
 
     private final BuyNowService buyNowService;

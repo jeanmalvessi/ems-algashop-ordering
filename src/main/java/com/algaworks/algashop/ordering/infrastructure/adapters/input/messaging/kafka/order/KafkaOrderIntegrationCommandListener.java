@@ -22,6 +22,7 @@ import java.util.UUID;
     id = "#{algaShopMessagingKafkaProperties.orderCommandsConsumerGroup}",
     topics = "#{algaShopMessagingKafkaProperties.orderCommandTopicName}"
 )
+@Deprecated
 public class KafkaOrderIntegrationCommandListener {
 
     private final ForProcessingCheckoutAccepted forProcessingCheckoutAccepted;

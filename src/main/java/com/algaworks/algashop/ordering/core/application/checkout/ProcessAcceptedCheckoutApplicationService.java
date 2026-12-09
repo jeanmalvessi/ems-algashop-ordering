@@ -20,6 +20,7 @@ import java.util.UUID;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@Deprecated
 public class ProcessAcceptedCheckoutApplicationService implements ForProcessingCheckoutAccepted {
 
     private final Orders orders;

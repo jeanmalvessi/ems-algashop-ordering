@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping(path = "/api/v2/customers/me/orders")
 @RequiredArgsConstructor
+@Deprecated
 public class MyOrdersV2Controller {
 
     private final ForBuyingWithShoppingCartAsync forBuyingWithShoppingCart;

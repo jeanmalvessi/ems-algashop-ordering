@@ -24,6 +24,7 @@ import java.util.concurrent.TimeoutException;
 @RequiredArgsConstructor
 @Slf4j
 @ConditionalOnProperty(name = "algashop.messaging.outbox.enabled", havingValue = "false", matchIfMissing = true)
+@Deprecated
 public class KafkaOrderIntegrationCommandPublisher implements ForPublishingOrderIntegrationCommands {
 
     private final KafkaTemplate<String, Object> kafkaTemplate;

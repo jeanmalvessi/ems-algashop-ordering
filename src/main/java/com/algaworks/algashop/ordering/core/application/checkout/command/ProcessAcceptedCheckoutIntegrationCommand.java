@@ -12,6 +12,7 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Deprecated
 public class ProcessAcceptedCheckoutIntegrationCommand implements IntegrationCommand {
 
     private UUID idempotencyKey = IdGenerator.generateTimeBasedUUID();

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 @ConditionalOnProperty(name = "algashop.messaging.outbox.enabled", havingValue = "true")
 @RequiredArgsConstructor
+@Deprecated
 public class OutboxOrderIntegrationCommandPublisher implements ForPublishingOrderIntegrationCommands {
 
     private final OutboxRecorder recorder;

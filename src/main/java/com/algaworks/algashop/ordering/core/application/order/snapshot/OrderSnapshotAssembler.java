@@ -18,6 +18,7 @@ public class OrderSnapshotAssembler {
         return toSnapshot(order, null);
     }
 
+    @Deprecated
     public OrderSnapshot toSnapshot(Order order, UUID shoppingCartId) {
         return new OrderSnapshot(
                 order.id().toString(),
@@ -30,11 +31,12 @@ public class OrderSnapshotAssembler {
                 order.creditCardId() == null ? null : order.creditCardId().id(),
                 order.totalAmount().value(),
                 order.totalItems().value(),
-                order.items().stream().map(this::toSnapshot).collect(Collectors.toSet()),
-                shoppingCartId
+                order.items().stream().map(this::toSnapshot).collect(Collectors.toSet())
+                //shoppingCartId
         );
     }
 
+    @Deprecated
     public Order toDomain(OrderSnapshot snapshot) {
         CreditCardId creditCardId = snapshot.creditCardId() == null ? null : new CreditCardId(snapshot.creditCardId());
         Set<OrderItem> items = snapshot.items().stream().map(item -> toDomain(snapshot.orderId(), item))
@@ -92,6 +94,7 @@ public class OrderSnapshotAssembler {
                 item.totalAmount().value());
     }
 
+    @Deprecated
     private Billing toDomain(BillingSnapshot billing) {
         return Billing.builder()
                 .fullName(new FullName(billing.firstName(), billing.lastName()))
@@ -102,6 +105,7 @@ public class OrderSnapshotAssembler {
                 .build();
     }
 
+    @Deprecated
     private Shipping toDomain(ShippingSnapshot shipping) {
         var recipient = shipping.recipient();
         return Shipping.builder()
