@@ -20,10 +20,10 @@ public class AlgaShopMessagingKafkaProperties {
     @Deprecated
     private String orderCommandTopicName;
 
-    @NotBlank
+    @Deprecated
     private String invoiceEventTopicName;
 
-    @NotBlank
+    @Deprecated
     private String stockEventTopicName;
 
     @NotBlank
@@ -32,9 +32,9 @@ public class AlgaShopMessagingKafkaProperties {
     @Deprecated
     private String orderCommandsConsumerGroup;
 
-    @NotBlank
+    @Deprecated
     private String invoiceEventsConsumerGroup;
 
-    @NotBlank
+    @Deprecated
     private String stockEventsConsumerGroup;
 }

@@ -42,7 +42,7 @@ public class ProcessAcceptedCheckoutApplicationService implements ForProcessingC
         Order order = orderSnapshotAssembler.toDomain(event.getOrder());
         orders.add(order);
 
-        UUID rawShoppingCartId = event.getOrder().shoppingCartId();
+        UUID rawShoppingCartId = null; //event.getOrder().shoppingCartId();
         if(rawShoppingCartId != null) {
             shoppingCarts.ofId(new ShoppingCartId(rawShoppingCartId)).ifPresent(shoppingCart -> {
                 shoppingCart.empty();

@@ -18,10 +18,10 @@ import java.util.UUID;
 @Component
 @Slf4j
 @RequiredArgsConstructor
-@KafkaListener(
+/*@KafkaListener(
     id = "#{algaShopMessagingKafkaProperties.orderCommandsConsumerGroup}",
     topics = "#{algaShopMessagingKafkaProperties.orderCommandTopicName}"
-)
+)*/
 @Deprecated
 public class KafkaOrderIntegrationCommandListener {
 

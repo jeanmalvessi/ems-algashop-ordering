@@ -15,10 +15,11 @@ import org.springframework.stereotype.Component;
 @Component
 @Slf4j
 @RequiredArgsConstructor
-@KafkaListener(
+/*@KafkaListener(
         id = "#{algaShopMessagingKafkaProperties.stockEventsConsumerGroup}",
         concurrency = "3",
-        topics = "#{algaShopMessagingKafkaProperties.stockEventTopicName}")
+        topics = "#{algaShopMessagingKafkaProperties.stockEventTopicName}")*/
+@Deprecated
 public class KafkaStockIntegrationEventListener {
 
     private final ForManagingOrders forManagingOrders;

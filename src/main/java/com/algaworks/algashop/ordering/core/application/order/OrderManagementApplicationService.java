@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
+@Deprecated
 public class OrderManagementApplicationService implements ForManagingOrders {
 
     private final Orders orders;

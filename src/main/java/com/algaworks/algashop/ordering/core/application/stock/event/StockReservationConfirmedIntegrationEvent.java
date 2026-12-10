@@ -15,6 +15,7 @@ import java.util.UUID;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Deprecated
 public class StockReservationConfirmedIntegrationEvent implements IntegrationEvent {
 
     @NotNull

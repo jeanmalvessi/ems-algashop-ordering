@@ -72,15 +72,15 @@ public class KafkaConfig {
         return createDeadLetterTopic(properties.getOrderCommandTopicName());
     }*/
 
-    @Bean
+    /*@Bean
     public NewTopic invoiceEventsDlt(AlgaShopMessagingKafkaProperties properties) {
         return createDeadLetterTopic(properties.getInvoiceEventTopicName());
-    }
+    }*/
 
-    @Bean
+    /*@Bean
     public NewTopic stockEventsDlt(AlgaShopMessagingKafkaProperties properties) {
         return createDeadLetterTopic(properties.getStockEventTopicName());
-    }
+    }*/
 
     private NewTopic createDeadLetterTopic(String originTopicName) {
         return TopicBuilder.name(DLT_PREFIX + originTopicName)

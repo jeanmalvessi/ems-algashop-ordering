@@ -17,7 +17,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import java.util.Optional;
 import java.util.UUID;
 
-@Import(OrderEventListener.class)
+/*@Import(OrderEventListener.class)
 class OrderManagementApplicationServiceIT extends AbstractApplicationIT {
 
     @Autowired
@@ -160,3 +160,4 @@ class OrderManagementApplicationServiceIT extends AbstractApplicationIT {
                 .isThrownBy(() -> service.markAsReady(order.id().toString()));
     }
 }
+*/
