@@ -9,6 +9,7 @@ import com.algaworks.algashop.ordering.core.domain.model.order.OrderPaidEvent;
 import com.algaworks.algashop.ordering.core.domain.model.order.OrderPlacedEvent;
 import com.algaworks.algashop.ordering.core.domain.model.order.OrderReadyEvent;
 import com.algaworks.algashop.ordering.core.domain.model.order.Orders;
+import com.algaworks.algashop.ordering.core.ports.input.order.saga.ForCoordinatingPlaceOrderSaga;
 import com.algaworks.algashop.ordering.core.ports.output.order.ForPublishingOrderIntegrationEvents;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,12 +26,18 @@ public class OrderEventListener {
     private final OrderPlacedIntegrationEventAssembler orderPlacedIntegrationEventAssembler;
     private final OrderPaidIntegrationEventAssembler orderPaidIntegrationEventAssembler;
     private final Orders orders;
+    private final ForCoordinatingPlaceOrderSaga forCoordinatingPlaceOrderSaga;
 
     @EventListener
-    public void listen(OrderPlacedEvent event) {
+    public void onOrderPlacedPublishIntegrationEvent(OrderPlacedEvent event) {
         Order order = orders.ofId(event.orderId()).orElseThrow(OrderNotFoundException::new);
         OrderPlacedIntegrationEvent integrationEvent = orderPlacedIntegrationEventAssembler.toIntegrationEvent(order);
         forPublishingOrderIntegrationEvents.send(integrationEvent);
+    }
+
+    @EventListener
+    public void onOrderPlacedStartSaga(OrderPlacedEvent event) {
+        forCoordinatingPlaceOrderSaga.start(event.orderId().toString());
     }
 
     @EventListener
