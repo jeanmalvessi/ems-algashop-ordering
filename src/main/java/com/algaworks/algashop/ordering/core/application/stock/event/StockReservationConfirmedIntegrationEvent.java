@@ -1,6 +1,6 @@
 package com.algaworks.algashop.ordering.core.application.stock.event;
 
-import com.algaworks.algashop.ordering.core.application.IntegrationEvent;
+import com.algaworks.algashop.ordering.core.application.OutboundIntegrationEvent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -16,7 +16,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Deprecated
-public class StockReservationConfirmedIntegrationEvent implements IntegrationEvent {
+public class StockReservationConfirmedIntegrationEvent implements OutboundIntegrationEvent {
 
     @NotNull
     private UUID reservationId;

@@ -1,6 +1,6 @@
 package com.algaworks.algashop.ordering.core.application.checkout.command;
 
-import com.algaworks.algashop.ordering.core.application.IntegrationCommand;
+import com.algaworks.algashop.ordering.core.application.OutboundIntegrationCommand;
 import com.algaworks.algashop.ordering.core.application.order.snapshot.OrderSnapshot;
 import com.algaworks.algashop.ordering.core.domain.model.IdGenerator;
 import lombok.*;
@@ -13,7 +13,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Deprecated
-public class ProcessAcceptedCheckoutIntegrationCommand implements IntegrationCommand {
+public class ProcessAcceptedCheckoutIntegrationCommand implements OutboundIntegrationCommand {
 
     private UUID idempotencyKey = IdGenerator.generateTimeBasedUUID();
     private OrderSnapshot order;

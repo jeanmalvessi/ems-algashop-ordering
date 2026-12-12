@@ -5,7 +5,7 @@ import lombok.Getter;
 @Getter
 public class CommandPublishingException extends RuntimeException {
 
-    private IntegrationCommand command;
+    private OutboundIntegrationCommand command;
 
     public CommandPublishingException() {
     }
@@ -26,7 +26,7 @@ public class CommandPublishingException extends RuntimeException {
         super(message, cause, enableSuppression, writableStackTrace);
     }
 
-    public CommandPublishingException(String message, IntegrationCommand command, Throwable e) {
+    public CommandPublishingException(String message, OutboundIntegrationCommand command, Throwable e) {
         super("%s Command=%s AggregateId=%s".formatted(message, command.getClass().getSimpleName(), command.getAggregateId()), e);
         this.command = command;
     }
