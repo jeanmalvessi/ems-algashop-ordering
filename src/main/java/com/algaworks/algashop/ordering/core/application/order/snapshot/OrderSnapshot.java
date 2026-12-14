@@ -7,7 +7,6 @@ import java.time.OffsetDateTime;
 import java.util.Set;
 import java.util.UUID;
 
-@Deprecated
 public record OrderSnapshot(
         String orderId,
         UUID customerId,

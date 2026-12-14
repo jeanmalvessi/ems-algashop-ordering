@@ -37,4 +37,10 @@ public class AlgaShopMessagingKafkaProperties {
 
     @Deprecated
     private String stockEventsConsumerGroup;
+    
+    @NotBlank
+    private String billingInvoiceCommandsTopicName;
+
+    @NotBlank
+    private String sagaRepliesTopicName;
 }
