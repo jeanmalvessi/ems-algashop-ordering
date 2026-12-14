@@ -57,7 +57,7 @@ public class BuyNowAsyncApplicationService implements ForBuyingProductAsync {
     private final SecurityChecks securityCheck;
 
     private final OrderSnapshotAssembler orderSnapshotAssembler;
-    private final ForPublishingOrderIntegrationCommands forPublishingOrderIntegrationCommands;
+    //private final ForPublishingOrderIntegrationCommands forPublishingOrderIntegrationCommands;
 
     @Transactional
     @Override
@@ -94,7 +94,7 @@ public class BuyNowAsyncApplicationService implements ForBuyingProductAsync {
         OrderSnapshot snapshot = orderSnapshotAssembler.toSnapshot(order);
 
         ProcessAcceptedCheckoutIntegrationCommand integrationCommand = new ProcessAcceptedCheckoutIntegrationCommand(snapshot);
-        forPublishingOrderIntegrationCommands.send(integrationCommand);
+        //forPublishingOrderIntegrationCommands.send(integrationCommand);
 
         return order.id().toString();
     }

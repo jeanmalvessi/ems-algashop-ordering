@@ -6,7 +6,7 @@ import com.algaworks.algashop.ordering.infrastructure.config.kafka.AlgaShopMessa
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
-
+/*
 @Component
 @ConditionalOnProperty(name = "algashop.messaging.outbox.enabled", havingValue = "true")
 @RequiredArgsConstructor
@@ -21,3 +21,4 @@ public class OutboxOrderIntegrationCommandPublisher implements ForPublishingOrde
         recorder.record(properties.getOrderCommandTopicName(), command.getAggregateId(), command);
     }
 }
+*/

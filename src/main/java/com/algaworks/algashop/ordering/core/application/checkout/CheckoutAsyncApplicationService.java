@@ -55,7 +55,7 @@ public class CheckoutAsyncApplicationService implements ForBuyingWithShoppingCar
     private final SecurityChecks securityCheck;
 
     private final OrderSnapshotAssembler orderSnapshotAssembler;
-    private final ForPublishingOrderIntegrationCommands forPublishingOrderIntegrationCommands;
+    //private final ForPublishingOrderIntegrationCommands forPublishingOrderIntegrationCommands;
 
     @Transactional
     public String checkout(CheckoutInput input) {
@@ -80,7 +80,7 @@ public class CheckoutAsyncApplicationService implements ForBuyingWithShoppingCar
         OrderSnapshot snapshot = orderSnapshotAssembler.toSnapshot(order, shoppingCart.id().value());
 
         ProcessAcceptedCheckoutIntegrationCommand integrationCommand = new ProcessAcceptedCheckoutIntegrationCommand(snapshot);
-        forPublishingOrderIntegrationCommands.send(integrationCommand);
+        //forPublishingOrderIntegrationCommands.send(integrationCommand);
 
         return order.id().toString();
     }
