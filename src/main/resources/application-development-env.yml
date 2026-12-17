@@ -69,7 +69,8 @@ spring:
         Ordering.OrderCanceledIntegrationEvent:com.algaworks.algashop.ordering.core.application.order.event.OrderCanceledIntegrationEvent,
         Ordering.OrderReadyIntegrationEvent:com.algaworks.algashop.ordering.core.application.order.event.OrderReadyIntegrationEvent,
         Billing.IssueInvoiceIntegrationCommand:com.algaworks.algashop.ordering.core.application.invoice.command.IssueInvoiceIntegrationCommand,
-        Billing.InvoicePaidIntegrationReply:com.algaworks.algashop.ordering.core.application.invoice.reply.InvoicePaidIntegrationReply
+        Billing.InvoicePaidIntegrationReply:com.algaworks.algashop.ordering.core.application.invoice.reply.InvoicePaidIntegrationReply,
+        Stock.ReserveStockIntegrationCommand:com.algaworks.algashop.ordering.core.application.stock.command.ReserveStockIntegrationCommand
         #Ordering.ProcessAcceptedCheckoutIntegrationCommand:com.algaworks.algashop.ordering.core.application.checkout.command.ProcessAcceptedCheckoutIntegrationCommand,
         #Billing.InvoicePaidIntegrationEvent:com.algaworks.algashop.ordering.core.application.invoice.event.InvoicePaidIntegrationEvent,
         #Billing.InvoiceCanceledIntegrationEvent:com.algaworks.algashop.ordering.core.application.invoice.event.InvoiceCanceledIntegrationEvent
@@ -115,6 +116,7 @@ algashop:
       #invoice-events-consumer-group: ordering.invoice-events
       #stock-events-consumer-group: ordering.stock-events
       billing-invoice-commands-topic-name: billing.invoice.commands
+      product-catalog-stock-commands-topic-name: product-catalog.stock.commands
       saga-replies-topic-name: ordering.saga.replies
       saga-replies-consumer-group: ordering.saga.replies
     outbox:
