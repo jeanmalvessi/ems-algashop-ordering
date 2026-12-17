@@ -48,6 +48,20 @@ public class PlaceOrderSaga {
         changeStepTo(PlaceOrderSagaStep.RESERVING_STOCK);
     }
     
+    public void moveToApprovingOrder() {
+        require(isRunningAt(PlaceOrderSagaStep.RESERVING_STOCK));
+        changeStepTo(PlaceOrderSagaStep.APPROVING_ORDER);
+    }
+    
+    public void endSucceded() {
+        require(canEndSucceded());
+        changeStatusTo(SagaStatus.SUCCEEDED);
+    }
+    
+    public boolean hasSucceded() {
+        return this.status == SagaStatus.SUCCEEDED;
+    }
+
     public boolean isReservingStock() {
         return isRunningAt(PlaceOrderSagaStep.RESERVING_STOCK);
     }
@@ -102,6 +116,10 @@ public class PlaceOrderSaga {
             throw SagaTransitionException.stepChange(orderId(), step(), newStep);
         }
         this.step = newStep;
+    }
+
+    private boolean canEndSucceded() {
+        return isRunningAt(PlaceOrderSagaStep.APPROVING_ORDER);
     }
 
     @Override
