@@ -52,7 +52,7 @@ public class PlaceOrderSagaCoordinator implements ForCoordinatingPlaceOrderSaga 
     public void onInvoicePaid(UUID sagaId) {
         PlaceOrderSaga saga = findSaga(sagaId);
         
-        if (saga.isReservingStock() || saga.hasSucceded()) {
+        if (saga.isReservingStock() || saga.hasSucceeded()) {
             logIgnored(saga);
             return;
         }
@@ -71,7 +71,7 @@ public class PlaceOrderSagaCoordinator implements ForCoordinatingPlaceOrderSaga 
     public void onStockReservationConfirmed(UUID sagaId) {
         PlaceOrderSaga saga = findSaga(sagaId);
 
-        if (saga.hasSucceded()) {
+        if (saga.hasSucceeded()) {
             logIgnored(saga);
             return;
         }
@@ -81,7 +81,29 @@ public class PlaceOrderSagaCoordinator implements ForCoordinatingPlaceOrderSaga 
         orders.add(order);
         
         saga.moveToApprovingOrder();
-        saga.endSucceded();
+        saga.endSucceeded();
+        sagas.add(saga);
+    }
+
+    @Override
+    public void onInvoiceCanceled(UUID sagaId) {
+        PlaceOrderSaga saga = findSaga(sagaId);
+
+        if (saga.isCompensated()) {
+            logIgnored(saga);
+            return;
+        }
+        
+        if (!saga.hasFailed()) {
+            saga.failWithPaymentRefused();
+        }
+
+        Order order = findOrder(saga.orderId());
+        order.cancel();
+        orders.add(order);
+        
+        saga.compensateOrder();
+        saga.endCompensated();
         sagas.add(saga);
     }
 
