@@ -24,6 +24,6 @@ public class RedisCacheConfig {
                 .entryTtl(Duration.ofMinutes(1));
 
         return builder -> builder.cacheDefaults(defaultCacheConfig)
-                .withCacheConfiguration(PRODUCT_CATALOG_API_CACHE_NAME, defaultCacheConfig.disableCachingNullValues().entryTtl(Duration.ofMinutes(5)));
+                .withCacheConfiguration(PRODUCT_CATALOG_API_CACHE_NAME, defaultCacheConfig.disableCachingNullValues().entryTtl(Duration.ofMinutes(1)));
     }
 }

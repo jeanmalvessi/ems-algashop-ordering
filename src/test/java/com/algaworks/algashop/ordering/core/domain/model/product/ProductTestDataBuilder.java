@@ -1,6 +1,7 @@
 package com.algaworks.algashop.ordering.core.domain.model.product;
 
 import com.algaworks.algashop.ordering.core.domain.model.commons.Money;
+import com.algaworks.algashop.ordering.core.domain.model.commons.Quantity;
 import com.algaworks.algashop.ordering.core.domain.model.product.Product;
 import com.algaworks.algashop.ordering.core.domain.model.product.ProductId;
 import com.algaworks.algashop.ordering.core.domain.model.product.ProductName;
@@ -17,6 +18,7 @@ public class ProductTestDataBuilder {
                 .id(DEFAULT_PRODUCT_ID)
                 .name(new ProductName("Notebook X11"))
                 .price(new Money("3000"))
+                .quantityInStock(new Quantity(100))
                 .inStock(true);
     }
 
@@ -25,6 +27,7 @@ public class ProductTestDataBuilder {
                 .id(new ProductId())
                 .name(new ProductName("Desktop FX9000"))
                 .price(new Money("5000"))
+                .quantityInStock(Quantity.ZERO)
                 .inStock(false);
     }
 
@@ -33,6 +36,7 @@ public class ProductTestDataBuilder {
                 .id(new ProductId())
                 .name(new ProductName("4GB RAM"))
                 .price(new Money("200"))
+                .quantityInStock(new Quantity(50))
                 .inStock(true);
     }
 
@@ -41,6 +45,7 @@ public class ProductTestDataBuilder {
                 .id(new ProductId())
                 .name(new ProductName("Mouse Pad"))
                 .price(new Money("100"))
+                .quantityInStock(new Quantity(30))
                 .inStock(true);
     }
 }

@@ -1,8 +1,4 @@
 spring:
-  autoconfigure:
-    exclude:
-      - io.awspring.cloud.autoconfigure.config.parameterstore.ParameterStoreAutoConfiguration
-      - io.awspring.cloud.autoconfigure.config.secretsmanager.SecretsManagerAutoConfiguration
   cache:
     type: none
   cloud:
@@ -57,9 +53,7 @@ spring:
         ProductCatalog.ProductPriceChangedIntegrationEvent:com.algaworks.algashop.ordering.core.application.product.event.ProductPriceChangedIntegrationEvent,
         ProductCatalog.ProductPriceChangedV2IntegrationEvent:com.algaworks.algashop.ordering.core.application.product.event.ProductPriceChangedV2IntegrationEvent,
         Ordering.OrderPlacedIntegrationEvent:com.algaworks.algashop.ordering.core.application.order.event.OrderPlacedIntegrationEvent,
-        Ordering.OrderPaidIntegrationEvent:com.algaworks.algashop.ordering.core.application.order.event.OrderPaidIntegrationEvent,
-        #Billing.InvoicePaidIntegrationEvent:com.algaworks.algashop.ordering.core.application.invoice.event.InvoicePaidIntegrationEvent
-        #Ordering.ProcessAcceptedCheckoutIntegrationCommand:com.algaworks.algashop.ordering.core.application.checkout.command.ProcessAcceptedCheckoutIntegrationCommand
+        Ordering.OrderPaidIntegrationEvent:com.algaworks.algashop.ordering.core.application.order.event.OrderPaidIntegrationEvent
     producer:
       acks: all
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -95,7 +89,7 @@ algashop:
   integrations:
     authorization-server.url: 'http://auth.algashop.local:8081'
     shipping:
-      provider: 'RAPIDEX'
+      provider: 'FAKE'
     rapidex:
       url: 'http://localhost:8780'
     product-catalog:

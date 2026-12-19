@@ -36,7 +36,7 @@ public class CheckoutService {
         order.changePaymentMethod(paymentMethod, creditCardId);
 
         for (ShoppingCartItem item : shoppingCart.items()) {
-            order.addItem(new Product(item.productId(), item.name(), item.price(), item.isAvailable()), item.quantity());
+            order.addItem(new Product(item.productId(), item.name(), item.price(), item.isAvailable(), null), item.quantity());
         }
 
         order.place();
