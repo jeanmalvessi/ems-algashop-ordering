@@ -9,23 +9,23 @@ spring:
             product-catalog:
               - uri: http://localhost:8781
   datasource:
-    url: 'jdbc:postgresql://localhost:5432/ordering_test'
-    username: 'postgres'
-    password: 'postgres'
+    url: jdbc:postgresql://localhost:5432/ordering_test
+    username: postgres
+    password: postgres
     hikari:
       minimum-idle: 1
       maximum-pool-size: 10
       connection-timeout: 3000
   jpa:
     hibernate:
-      ddl-auto: 'none'
-    show-sql: 'true'
+      ddl-auto: none
+    show-sql: true
   flyway:
-    enabled: 'true'
-    locations: 'classpath:db/migration,classpath:db/clean'
-    user: 'postgres'
-    password: 'postgres'
-    url: 'jdbc:postgresql://localhost:5432/ordering_test'
+    enabled: true
+    locations: classpath:db/migration,classpath:db/clean
+    user: postgres
+    password: postgres
+    url: jdbc:postgresql://localhost:5432/ordering_test
   security:
     oauth2:
       resourceserver:
@@ -37,12 +37,12 @@ spring:
             token-uri: ${algashop.integrations.authorization-server.url}/oauth2/token
         registration:
           algashop-ordering-service-client:
-            provider: 'algashop-as'
-            client-id: 'algashop-ordering-service'
-            client-secret: 'secret123'
-            authorization-grant-type: 'client_credentials'
-            client-authentication-method: 'client_secret_basic'
-            scope: 'products:read'
+            provider: algashop-as
+            client-id: algashop-ordering-service
+            client-secret: secret123
+            authorization-grant-type: client_credentials
+            client-authentication-method: client_secret_basic
+            scope: products:read
   kafka:
     properties:
       spring.json.type.mapping:
@@ -87,25 +87,25 @@ eureka:
 
 algashop:
   integrations:
-    authorization-server.url: 'http://auth.algashop.local:8081'
-    shipping:
-      provider: 'FAKE'
-    rapidex:
-      url: 'http://localhost:8780'
+    authorization-server.url: http://auth.algashop.local:8081
+    shipping.provider: FAKE
+    rapidex.url: http://localhost:8780
     product-catalog:
-      url: 'http://product-catalog'
-      oauth2-client-registration-id: 'algashop-ordering-service-client'
+      url: http://product-catalog
+      oauth2-client-registration-id: algashop-ordering-service-client
+  notifications:
+    email-templates:
+      order-placed: 0198d0a1-2c44-7d0b-8e11-9a0b7c5d3f21
   messaging:
     kafka:
       product-event-topic-name: product-catalog.product.events
       order-event-topic-name: ordering.order.events
-      #order-command-topic-name: ordering.order.commands
-      #invoice-event-topic-name: billing.invoice.events
-      #stock-event-topic-name: product-catalog.stock.events
       product-events-consumer-group: ordering.product-events
-      #order-commands-consumer-group: ordering.order-commands
-      #invoice-events-consumer-group: ordering.invoice-events
-      #stock-events-consumer-group: ordering.stock-events
+      billing-invoice-commands-topic-name: billing.invoice.commands
+      product-catalog-stock-commands-topic-name: product-catalog.stock.commands
+      saga-replies-topic-name: ordering.saga.replies
+      saga-replies-consumer-group: ordering.saga-replies
+      notifications-email-commands-topic-name: notifications.email.commands
     outbox:
       enabled: true
       send-timeout: PT5S
